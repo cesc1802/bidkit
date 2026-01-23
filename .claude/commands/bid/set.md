@@ -1,8 +1,19 @@
-Set the active bid for subsequent commands.
+---
+description: Set the active bid for subsequent commands.
+argument-hint: [bid-name]
+---
 
-Bid to activate: $ARGUMENTS
+💡
 
-## Instructions
+## Arguments
+
+- `$BID_NAME` = $ARGUMENTS (optional - if empty, list available bids)
+
+## Mission
+
+Set the active bid so all `/project:*` commands output to the correct bid folder.
+
+## Workflow
 
 1. **Find Available Bids**
    List all folders in `./bids/` matching pattern `bid-*`

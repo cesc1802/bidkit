@@ -1,10 +1,22 @@
-Create a new bid folder with standardized structure.
+---
+description: Create a new bid folder with standardized structure.
+argument-hint: <project-name>
+---
 
-Project name: $ARGUMENTS
+💡
 
-## Instructions
+## Arguments
+
+- `$PROJECT_NAME` = $ARGUMENTS (required)
+
+## Mission
+
+Create a new bid folder with standardized structure for organizing proposal documents.
+
+## Workflow
 
 1. **Validate Input**
+   - Require project name argument
    - Convert to lowercase kebab-case
    - Remove special characters except hyphens
 

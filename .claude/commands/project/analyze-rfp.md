@@ -1,8 +1,24 @@
-Analyze the provided RFP/requirements document: $ARGUMENTS
+---
+description: Analyze RFP/requirements document to extract and categorize requirements
+argument-hint: @<path-to-rfp>
+---
 
-Read `.claude/rules/proposal-rules.md` for standards.
+💡💡💡
+Activate `rfp-analysis` skill.
 
-## Instructions
+## Arguments
+
+- $RFP_PATH = $ARGUMENTS (path to RFP document)
+
+## Mission
+
+Analyze the provided RFP/requirements document and produce a structured requirements analysis.
+
+## Prerequisites
+
+- Read `.claude/rules/proposal-rules.md` for standards
+
+## Workflow
 
 1. **Extract Core Information**
    - Project Overview - What is being built?

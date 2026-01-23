@@ -1,8 +1,22 @@
-List all bids in the bids folder with their status.
+---
+description: List all bids in the bids folder with their status.
+argument-hint: [--all|--draft|--submitted]
+---
 
-Filter: $ARGUMENTS (optional: --all, --draft, --submitted)
+💡
 
-## Instructions
+## Arguments
+
+- `$FILTER` = $ARGUMENTS (optional)
+  - `--all` or empty: show all bids
+  - `--draft`: show only draft bids
+  - `--submitted`: show only submitted bids
+
+## Mission
+
+Display all bids with their status and progress for quick overview.
+
+## Workflow
 
 1. **Scan Bids Folder**
    Find all folders in `./bids/` matching pattern `bid-*`

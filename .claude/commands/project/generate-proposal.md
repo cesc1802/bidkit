@@ -1,14 +1,30 @@
-Generate a complete technical proposal document. Style: $ARGUMENTS (formal|concise, default: formal)
+---
+description: Generate a complete technical proposal document
+argument-hint: [formal|concise]
+---
 
-Read `.claude/rules/proposal-rules.md` for standards.
+💡💡💡💡💡
+Activate `rfp-analysis`, `architecture-design`, `effort-estimation` skills.
 
-**Prerequisites:** Complete these first:
+## Arguments
+
+- $STYLE = $ARGUMENTS (formal|concise, default: formal)
+
+## Mission
+
+Compile all previous outputs into a complete, professional technical proposal document.
+
+## Prerequisites
+
+Complete these first:
 1. `/project:analyze-rfp` - Requirements analysis
 2. `/project:design-architecture` - Technical architecture
 3. `/project:tech-stack` - Technology recommendations
 4. `/project:estimate` - Effort estimation
 
-## Instructions
+Read `.claude/rules/proposal-rules.md` for standards.
+
+## Workflow
 
 1. **Gather Previous Outputs**
    Read from active bid folder (check `.active-bid`):

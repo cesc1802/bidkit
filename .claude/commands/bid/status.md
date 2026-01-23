@@ -1,6 +1,19 @@
-Show detailed status of the active bid.
+---
+description: Show detailed status of the active bid.
+argument-hint:
+---
 
-## Instructions
+💡
+
+## Arguments
+
+None required. Uses the active bid from `.active-bid` file.
+
+## Mission
+
+Display comprehensive status dashboard for the active bid including progress, documents, and next steps.
+
+## Workflow
 
 1. **Get Active Bid**
    Read `.active-bid` file. If empty, show available commands.
@@ -31,11 +44,11 @@ Show detailed status of the active bid.
    --------------------------------------------------------------------------------
    PROGRESS
    --------------------------------------------------------------------------------
-   [x/] Requirements Analysis     [file info or "not started"]
-   [x/] Architecture Design       [file info or "not started"]
-   [x/] Tech Stack Selection      [file info or "not started"]
-   [x/] Effort Estimation         [file info or "not started"]
-   [x/] Proposal Generation       [file info or "not started"]
+   [x/ ] Requirements Analysis     [file info or "not started"]
+   [x/ ] Architecture Design       [file info or "not started"]
+   [x/ ] Tech Stack Selection      [file info or "not started"]
+   [x/ ] Effort Estimation         [file info or "not started"]
+   [x/ ] Proposal Generation       [file info or "not started"]
 
    Overall: X% complete (N of 5 phases)
 

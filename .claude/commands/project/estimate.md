@@ -1,10 +1,25 @@
-Generate effort estimation and project timeline. Risk buffer: $ARGUMENTS (default: 20%)
+---
+description: Generate effort estimation and project timeline
+argument-hint: [risk-buffer-%]
+---
 
-Read `.claude/rules/estimation-rules.md` for guidelines.
+💡💡💡💡
+Activate `effort-estimation` skill.
 
-**Prerequisites:** Run `/project:design-architecture` and `/project:tech-stack` first.
+## Arguments
 
-## Instructions
+- $BUFFER = $ARGUMENTS (risk buffer percentage, default: 20%)
+
+## Mission
+
+Generate comprehensive effort estimation and project timeline with work breakdown structure.
+
+## Prerequisites
+
+- Run `/project:design-architecture` and `/project:tech-stack` first
+- Read `.claude/rules/estimation-rules.md` for guidelines
+
+## Workflow
 
 1. **Create Work Breakdown Structure (WBS)**
    - Phases: Discovery, Development, Testing, Deployment

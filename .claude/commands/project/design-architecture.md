@@ -1,10 +1,25 @@
-Design technical architecture for the project. Style preference: $ARGUMENTS
+---
+description: Design technical architecture for the project
+argument-hint: [style-preference]
+---
 
-Read `.claude/rules/architecture-rules.md` for design guidelines.
+💡💡💡💡
+Activate `architecture-design` skill.
 
-**Prerequisites:** Run `/project:analyze-rfp` first.
+## Arguments
 
-## Instructions
+- $STYLE = $ARGUMENTS (optional style preference)
+
+## Mission
+
+Design comprehensive technical architecture for the project based on requirements analysis.
+
+## Prerequisites
+
+- Run `/project:analyze-rfp` first
+- Read `.claude/rules/architecture-rules.md` for design guidelines
+
+## Workflow
 
 1. **Select Architecture Style**
    Evaluate and recommend: Monolith, Microservices, Serverless, or Hybrid

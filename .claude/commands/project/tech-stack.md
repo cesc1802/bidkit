@@ -1,10 +1,25 @@
-Recommend technology stack for the project. Constraint: $ARGUMENTS
+---
+description: Recommend technology stack for the project
+argument-hint: [constraint]
+---
 
-Read `.claude/rules/architecture-rules.md` for technology guidelines.
+💡💡💡
+Activate `architecture-design` skill.
 
-**Prerequisites:** Run `/project:design-architecture` first.
+## Arguments
 
-## Instructions
+- $CONSTRAINT = $ARGUMENTS (optional technology constraint, e.g., "AWS only", "Node.js backend")
+
+## Mission
+
+Recommend a comprehensive technology stack tailored to the project requirements and architecture.
+
+## Prerequisites
+
+- Run `/project:design-architecture` first
+- Read `.claude/rules/architecture-rules.md` for technology guidelines
+
+## Workflow
 
 1. **Evaluate Project Needs**
    - Project type (Web, Mobile, API)
