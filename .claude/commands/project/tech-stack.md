@@ -64,3 +64,8 @@ Include:
 - Infrastructure Stack with cloud services
 - DevOps tooling
 - Alternatives Considered table (why not chosen)
+
+## Status Update
+
+After saving the tech stack, update the bid's `README.md`:
+1. Check the "Tech Stack Selection" checkbox: `- [x] Tech Stack Selection`

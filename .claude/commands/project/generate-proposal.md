@@ -62,8 +62,6 @@ Read `.claude/rules/proposal-rules.md` for standards.
 
 Save to active bid's `proposal/proposal.md` (check `.active-bid` for path).
 
-Update the bid's `README.md` progress checkboxes to mark completed phases.
-
 Format:
 - Title with project name, client, date, version
 - Executive Summary with metrics table
@@ -72,3 +70,9 @@ Format:
 - Risk Assessment table with mitigation
 - Team Structure with org chart
 - Clear Next Steps
+
+## Status Update
+
+After saving the proposal, update the bid's `README.md`:
+1. Check the "Proposal Generation" checkbox: `- [x] Proposal Generation`
+2. Update **Status** to "Complete"

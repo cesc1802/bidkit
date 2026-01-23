@@ -1,9 +1,10 @@
 ---
 name: architecture-design
 description: Design software architectures for proposals. Triggers on system design, architecture patterns, C4 diagrams, component design, infrastructure planning.
+license: MIT
 ---
 
-# Architecture Design Skill
+# Architecture Design
 
 Design scalable, maintainable software architectures for IT/Software project proposals.
 
@@ -14,7 +15,7 @@ Design scalable, maintainable software architectures for IT/Software project pro
 - Selecting architecture patterns (monolith, microservices, serverless)
 - Planning infrastructure and deployment strategies
 
-## Quick Decision Matrix
+## Quick Reference
 
 | Criteria | Monolith | Microservices | Serverless |
 |----------|----------|---------------|------------|
@@ -23,7 +24,7 @@ Design scalable, maintainable software architectures for IT/Software project pro
 | Complexity | Simple | Complex domains | Event-driven |
 | Scaling | Vertical | Independent | Auto |
 
-## Design Process
+## Core Workflow
 
 1. **Gather Requirements** - Functional, non-functional, constraints
 2. **Select Style** - Use decision matrix above
@@ -31,27 +32,23 @@ Design scalable, maintainable software architectures for IT/Software project pro
 4. **Create Diagrams** - System Context → Container → Component → Deployment
 5. **Document Decisions** - ADRs for key choices
 
-## Architecture Selection Logic
-
-```
-IF small_team AND tight_timeline → Monolith
-IF complex_domain AND independent_scaling → Microservices
-IF event_driven AND variable_load → Serverless
-IF mixed_requirements → Hybrid
-```
-
 ## References
 
-| Topic | File | Use When |
-|-------|------|----------|
-| Patterns | `references/patterns.md` | Selecting architecture/data/resilience patterns |
-| Diagrams | `references/diagrams.md` | Creating Mermaid C4/component/deployment diagrams |
-| Checklist | `references/checklist.md` | Validating architecture completeness |
-| Cloud | `references/cloud-patterns.md` | Designing AWS/GCP/Azure infrastructure |
+| Topic | File |
+|-------|------|
+| Patterns | `references/patterns.md` |
+| Diagrams | `references/diagrams.md` |
+| Checklist | `references/checklist.md` |
+| Cloud | `references/cloud-patterns.md` |
+
+## Agent Integration
+
+**Primary Agent:** bidding-owner
+
+**Related Skills:** rfp-analysis, effort-estimation, mermaidjs-v11
 
 ## Output Requirements
 
-Every architecture design must include:
 - Architecture style with justification
 - System context diagram (C4 Level 1)
 - Component/container diagram (C4 Level 2)
@@ -59,3 +56,9 @@ Every architecture design must include:
 - Security considerations
 - Scalability approach
 - Key ADRs documented
+
+## Best Practices
+
+1. Start with C4 System Context before diving into components
+2. Document decisions with ADRs (context, options, rationale)
+3. Match architecture complexity to team size and timeline

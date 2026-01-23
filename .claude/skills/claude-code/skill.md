@@ -1,6 +1,7 @@
 ---
 name: claude-code
 description: Activate when users ask about Claude Code installation, slash commands (/cook, /plan, /fix, /test, /docs, /design, /git), creating/managing Agent Skills, configuring MCP servers, setting up hooks/plugins, IDE integration (VS Code, JetBrains), CI/CD workflows, enterprise deployment (SSO, RBAC, sandboxing), troubleshooting authentication/performance issues, or advanced features (extended thinking, caching, checkpointing).
+license: MIT
 ---
 
 # Claude Code
@@ -58,3 +59,15 @@ When answering questions:
 - Official docs: https://docs.claude.com/en/docs/claude-code/
 - GitHub: https://github.com/anthropics/claude-code
 - Support: support.claude.com
+
+## Agent Integration
+
+**Primary Agent:** claude-code-guide
+
+**Related Skills:** skill-creator, kit-builder
+
+## Best Practices
+
+1. Load only relevant reference files - don't load everything
+2. For complex queries, combine multiple references
+3. Always provide specific examples from references

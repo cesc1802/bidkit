@@ -1,13 +1,22 @@
 ---
 name: mermaidjs-v11
 description: Create diagrams with Mermaid.js v11 syntax. Use for flowcharts, sequence diagrams, class diagrams, ER diagrams, Gantt charts, state diagrams, architecture diagrams, timelines, user journeys.
+license: MIT
 ---
 
-# Mermaid.js v11 Skill
+# Mermaid.js v11
 
 Create text-based diagrams using Mermaid.js declarative syntax.
 
-## Quick Start
+## When to Use
+
+- Creating architecture and system diagrams
+- Visualizing workflows and processes
+- Database schema documentation
+- Project timeline visualization
+- State machine and sequence documentation
+
+## Quick Reference
 
 ````markdown
 ```mermaid
@@ -77,3 +86,15 @@ flowchart LR
 | State & Gantt | `references/state-gantt.md` |
 | Architecture (C4, Block) | `references/architecture.md` |
 | Data viz (Pie, XY, Sankey) | `references/data-viz.md` |
+
+## Agent Integration
+
+**Primary Agent:** bidding-owner
+
+**Related Skills:** architecture-design, planning
+
+## Best Practices
+
+1. Use `TD` for hierarchical flows, `LR` for processes
+2. Keep diagrams focused - split complex diagrams into multiple
+3. Use subgraphs for logical grouping

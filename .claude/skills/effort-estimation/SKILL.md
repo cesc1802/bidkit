@@ -1,9 +1,10 @@
 ---
 name: effort-estimation
 description: Estimate software development effort using PERT, story points, and component-based techniques. Triggers on effort estimation, timeline planning, resource allocation, project sizing.
+license: MIT
 ---
 
-# Effort Estimation Skill
+# Effort Estimation
 
 Accurately estimate effort for software development projects using industry-standard techniques.
 
@@ -14,7 +15,7 @@ Accurately estimate effort for software development projects using industry-stan
 - Planning sprints and resources
 - Proposal effort calculations
 
-## Estimation Techniques
+## Core Techniques
 
 ### PERT (Program Evaluation and Review Technique)
 
@@ -85,3 +86,15 @@ Every estimation must include:
 - Team composition
 - Assumptions documented
 - Risk buffer (15-25%)
+
+## Agent Integration
+
+**Primary Agent:** bidding-owner
+
+**Related Skills:** rfp-analysis, architecture-design
+
+## Best Practices
+
+1. Never give single-point estimates - always use ranges (O/M/P)
+2. Break down tasks to max 3 days - if larger, decompose further
+3. Include testing (20-30%) and buffer (15-25%) in every estimate

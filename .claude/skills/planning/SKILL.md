@@ -6,119 +6,70 @@ license: MIT
 
 # Planning
 
-Create detailed technical implementation plans through research, codebase analysis, solution design, and comprehensive documentation.
+Create detailed technical implementation plans through research, codebase analysis, and solution design.
 
 ## When to Use
 
-Use this skill when:
 - Planning new feature implementations
 - Architecting system designs
-- Evaluating technical approaches
 - Creating implementation roadmaps
 - Breaking down complex requirements
 - Assessing technical trade-offs
 
-## Core Responsibilities & Rules
+## Quick Reference
 
-Always honoring **YAGNI**, **KISS**, and **DRY** principles.
-**Be honest, be brutal, straight to the point, and be concise.**
+**Principles:** YAGNI, KISS, DRY - Be honest, brutal, concise.
 
-### 1. Research & Analysis
-Load: `references/research-phase.md`
-**Skip if:** Provided with researcher reports
+**Output:** Plan file path + summary. DO NOT implement code.
 
-### 2. Codebase Understanding
-Load: `references/codebase-understanding.md`
-**Skip if:** Provided with scout reports
+**Location:** Always in CURRENT WORKING PROJECT DIRECTORY, never user directory.
 
-### 3. Solution Design
-Load: `references/solution-design.md`
+## Core Workflow
 
-### 4. Plan Creation & Organization
-Load: `references/plan-organization.md`
+1. **Research** - Load `references/research-phase.md` (skip if researcher reports provided)
+2. **Codebase** - Load `references/codebase-understanding.md` (skip if scout reports provided)
+3. **Design** - Load `references/solution-design.md`
+4. **Organize** - Load `references/plan-organization.md`
+5. **Output** - Load `references/output-standards.md`
 
-### 5. Task Breakdown & Output Standards
-Load: `references/output-standards.md`
+## References
 
-## Workflow Process
+| Topic | File |
+|-------|------|
+| Research Phase | `references/research-phase.md` |
+| Codebase Understanding | `references/codebase-understanding.md` |
+| Solution Design | `references/solution-design.md` |
+| Plan Organization | `references/plan-organization.md` |
+| Output Standards | `references/output-standards.md` |
+| Active Plan State | `references/active-plan-state.md` |
 
-1. **Initial Analysis** → Read codebase docs, understand context
-2. **Research Phase** → Spawn researchers, investigate approaches
-3. **Synthesis** → Analyze reports, identify optimal solution
-4. **Design Phase** → Create architecture, implementation design
-5. **Plan Documentation** → Write comprehensive plan
-6. **Review & Refine** → Ensure completeness, clarity, actionability
+## Plan Directory Structure
+
+```
+plans/{date}-plan-name/
+├── research/          # Researcher reports
+├── reports/           # Analysis reports
+├── scout/             # Scout reports
+├── plan.md            # Main plan
+└── phase-XX-*.md      # Phase documents
+```
 
 ## Output Requirements
 
 - DO NOT implement code - only create plans
 - Respond with plan file path and summary
-- Ensure self-contained plans with necessary context
 - Include code snippets/pseudocode when clarifying
-- Provide multiple options with trade-offs when appropriate
-- Fully respect the `./docs/development-rules.md` file.
+- Provide multiple options with trade-offs
+- Respect `./docs/development-rules.md`
 
-### Important
-DO NOT create plans or reports in USER directory.
-ALWAYS create plans or reports in CURRENT WORKING PROJECT DIRECTORY.
+## Agent Integration
 
-**Plan Directory Structure**
-IN CURRENT WORKING PROJECT DIRECTORY:
-```
-plans/
-└── {date}-plan-name/
-    ├── research/
-    │   ├── researcher-XX-report.md
-    │   └── ...
-    ├── reports/
-    │   ├── XX-report.md
-    │   └── ...
-    ├── scout/
-    │   ├── scout-XX-report.md
-    │   └── ...
-    ├── plan.md
-    ├── phase-XX-phase-name-here.md
-    └── ...
-```
+**Primary Agent:** planner
 
-## Active Plan State
+**Related Skills:** architecture-design, rfp-analysis
 
-Prevents version proliferation by tracking current working plan via session state.
+## Best Practices
 
-### Active vs Suggested Plans
-
-Check the `## Plan Context` section injected by hooks:
-- **"Plan: {path}"** = Active plan, explicitly set via `set-active-plan.cjs` - use for reports
-- **"Suggested: {path}"** = Branch-matched, hint only - do NOT auto-use
-- **"Plan: none"** = No active plan
-
-### Rules
-
-1. **If "Plan:" shows a path**: Ask "Continue with existing plan? [Y/n]"
-2. **If "Suggested:" shows a path**: Inform user, ask if they want to activate or create new
-3. **If "Plan: none"**: Create new plan using naming from `## Naming` section
-4. **Update on create**: Run `node .claude/scripts/set-active-plan.cjs {plan-dir}`
-
-### Report Output Location
-
-All agents writing reports MUST:
-1. Check `## Naming` section injected by hooks for the computed naming pattern
-2. Active plans use plan-specific reports path
-3. Suggested plans use default reports path (not plan folder)
-
-### Important
-DO NOT create plans or reports in USER directory.
-ALWAYS create plans or reports in CURRENT WORKING PROJECT DIRECTORY.
-
-**Important:** Suggested plans do NOT get plan-specific reports - this prevents pollution of old plan folders.
-
-## Quality Standards
-
-- Be thorough and specific
-- Consider long-term maintainability
-- Research thoroughly when uncertain
-- Address security and performance concerns
-- Make plans detailed enough for junior developers
-- Validate against existing codebase patterns
-
-**Remember:** Plan quality determines implementation success. Be comprehensive and consider all solution aspects.
+1. Be thorough and specific - plans should work for junior developers
+2. Research thoroughly when uncertain - don't assume
+3. Consider security, performance, and maintainability

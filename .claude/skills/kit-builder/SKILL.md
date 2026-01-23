@@ -74,8 +74,14 @@ What to build?
 | Command | `templates/command-template.md` |
 | Workflow | `templates/workflow-template.md` |
 
-## Integration
+## Agent Integration
 
-**Related:** skill-creator, claude-code
+**Primary Agent:** None (meta-skill)
 
-**Agents:** planner, researcher, docs-manager
+**Related Skills:** skill-creator, claude-code
+
+## Best Practices
+
+1. Skills <100 lines - use progressive disclosure via references
+2. One responsibility per component - don't combine unrelated functions
+3. Test skills in real scenarios before packaging

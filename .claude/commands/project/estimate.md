@@ -71,3 +71,8 @@ Include:
 - Team Structure
 - Assumptions list
 - Risk Buffer breakdown
+
+## Status Update
+
+After saving the effort estimation, update the bid's `README.md`:
+1. Check the "Effort Estimation" checkbox: `- [x] Effort Estimation`

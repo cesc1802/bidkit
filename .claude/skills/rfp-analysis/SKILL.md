@@ -1,9 +1,10 @@
 ---
 name: rfp-analysis
 description: Analyze RFP documents to extract requirements, identify gaps, and define scope. Triggers on RFP analysis, requirements extraction, scope definition, proposal preparation.
+license: MIT
 ---
 
-# RFP Analysis Skill
+# RFP Analysis
 
 Analyze Request for Proposal documents to extract requirements, identify gaps, and understand project scope for technical proposals.
 
@@ -15,7 +16,7 @@ Analyze Request for Proposal documents to extract requirements, identify gaps, a
 - Preparing clarification questions
 - Risk assessment for proposals
 
-## Analysis Process
+## Core Workflow
 
 ### 1. Extract Key Sections
 - Executive Summary / Project Overview
@@ -84,3 +85,15 @@ Every RFP analysis must include:
 - Clarification questions
 - Risk indicators
 - Go/no-go recommendation
+
+## Agent Integration
+
+**Primary Agent:** bidding-owner
+
+**Related Skills:** architecture-design, effort-estimation
+
+## Best Practices
+
+1. Always categorize requirements as FR (functional) or NFR (non-functional)
+2. Document assumptions explicitly - never assume implicitly
+3. Flag red flags early - unrealistic scope/timeline/budget combinations

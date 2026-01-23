@@ -59,3 +59,9 @@ Format as structured markdown with:
 - Non-Functional Requirements table
 - Constraints and Assumptions lists
 - Clarification Questions (numbered)
+
+## Status Update
+
+After saving the analysis, update the bid's `README.md`:
+1. Check the "Requirements Analysis" checkbox: `- [x] Requirements Analysis`
+2. Update **Status** to "In Progress" if it was "Draft"

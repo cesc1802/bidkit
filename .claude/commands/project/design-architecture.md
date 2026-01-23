@@ -64,3 +64,8 @@ Include:
 - Infrastructure Diagram
 - Security Architecture table
 - ADRs for key decisions
+
+## Status Update
+
+After saving the architecture design, update the bid's `README.md`:
+1. Check the "Architecture Design" checkbox: `- [x] Architecture Design`
