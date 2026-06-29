@@ -1,182 +1,107 @@
-# Bidding Owner Agent
+# bidkit — Plugin Development Repo
 
-AI agent for creating technical proposals for IT/Software projects.
+This repository develops and hosts **bidkit**, a Claude Code plugin: a contract-driven
+workflow for IT/software **technical proposals** (RFP/RFI lifecycle: qualify → analyze →
+architect → estimate → propose → present → negotiate).
 
-## Quick Start
+The shippable plugin lives in **`plugins/bidkit/`**. Treat that directory as the source of
+truth. The repo root is the **marketplace** that hosts it.
+
+## Repo Layout
+
+```
+.claude-plugin/marketplace.json   # marketplace manifest → lists the bidkit plugin
+plugins/bidkit/                   # THE PLUGIN (edit here)
+├── .claude-plugin/plugin.json    # plugin manifest (name, version, keywords)
+├── core/
+│   ├── contract.yaml             # ENGINE DATA: paths, requires/outputs, lifecycle order
+│   └── contract-behavior.md      # ENGINE POLICY: fail-closed, overwrite, status, routing
+├── commands/                     # /bidkit:* commands (flat namespace)
+├── skills/<skill>/SKILL.md       # progressive-disclosure skills + references/
+├── agents/bidding-owner.md       # subagent
+├── rules/                        # domain rules (architecture, estimation, etc.)
+├── output-styles/                # proposal-formal, proposal-concise
+├── workflows/                    # human-readable lifecycle docs
+├── scripts/export-proposal.sh
+└── README.md                     # plugin user guide
+bids/                             # runtime deliverables (gitignored, never commit)
+.active-bid                       # runtime pointer to active bid (gitignored)
+```
+
+## The Engine (read before touching command behavior)
+
+The lifecycle is **data, not prose**. One source of truth: `plugins/bidkit/core/contract.yaml`.
+
+- `paths:` — artifact keys → paths **relative to the active bid root** (`bids/<bid>/`).
+- `commands.<name>.requires/outputs` — prerequisite artifacts and produced artifacts.
+- `next_step_order:` — canonical lifecycle order for `/bidkit:next` and `/bidkit:status`.
+- `routing:` — change-type → re-entry command when an upstream artifact changes.
+
+`core/contract-behavior.md` is the **behavior** every command follows. Key invariants:
+
+- **Fail-closed prerequisites**: a command run before its `requires` exist must stop with
+  `Cannot run <command> yet. Missing <path>. Run <producing-command> first.` — never
+  fabricate a partial artifact.
+- **Overwrite gate**: before mutating an existing output, print the exact path and ask.
+- **Status is derived** from artifact presence, never stored. No `todo/doing/done` labels —
+  use the `lifecycle_status` vocabulary (`recommended/in-progress/completed/skipped/not-needed`).
+- **Inspection commands never mutate**: `status`, `next`, and the `do` NL router are read-only.
+- Reference paths inside the plugin with `${CLAUDE_PLUGIN_ROOT}` (e.g. `${CLAUDE_PLUGIN_ROOT}/core/contract.yaml`).
+
+Required read order on any contract-driven command: `core/contract.yaml` → `core/contract-behavior.md`
+→ the target command file.
+
+## Commands (`/bidkit:*`)
+
+Commands are flat in `plugins/bidkit/commands/` and invoked as `/bidkit:<name>`.
+
+**Bid management:** `new` · `set` · `list` · `status` · `do "<text>"` (NL router) · `next`
+
+**RFP proposal lifecycle:**
+`qualify` → `analyze-rfp` → `qa-session` → `generate-user-stories` → `design-architecture`
+→ `tech-stack` → `estimate` → `generate-proposal` → `prepare-presentation` → `negotiate`
+
+**RFI response (for ITO):**
+`initialize-company-knowledge-base` → `analyze-rfi-document` → `generate-rfi-response`
+→ `review-rfi-response-quality`
+
+## Runtime Layout (in the user's project, not the plugin)
+
+The plugin writes deliverables to the user's working directory:
+
+```
+.active-bid                       # pointer to the active bid
+bids/bid-YYYY-MM-DD-<name>/       # all artifacts for a bid (analysis/, architecture/,
+                                  #   estimates/, proposal/, presentation/, negotiation/)
+company-profile/                  # shared knowledge base for RFI responses
+```
+
+## Local Development
 
 ```bash
-# 1. Create a new bid
-/bid:new <project-name>
-
-# 2. Add source documents to bids/<bid-folder>/source/
-
-# 3. Analyze requirements
-/project:analyze-rfp @<path-to-rfp>
-
-# 4. Design architecture
-/project:design-architecture
-
-# 5. Select tech stack
-/project:tech-stack
-
-# 6. Generate estimates
-/project:estimate
-
-# 7. Create full proposal
-/project:generate-proposal
+claude --plugin-dir ./plugins/bidkit   # load the plugin without installing
+/reload-plugins                        # after edits during a session
 ```
 
-## Bid Management
+Install path (for users): add this repo as a marketplace, then install — see `README.md`.
 
-Manage multiple bids with organized folder structure.
+## Editing Conventions
 
-### Commands
+- **Behavior change → edit `core/contract.yaml`**, not prose scattered across commands. Add a
+  command by adding its `commands.<name>` block (with `requires`/`outputs`/`mutable`/`optional`)
+  and an entry in `next_step_order`.
+- **Never hardcode artifact paths** in a command; resolve them through `paths.<key>`.
+- **Never infer** the active bid, a producing command, or freshness from mtime / closest
+  filename — exact matching only (per `contract-behavior.md`).
+- Keep a command file thin: it enforces prerequisites via the engine, then does its own work.
+- Skills use progressive disclosure: `SKILL.md` stays short and links into `references/`.
+- Bump `plugins/bidkit/.claude-plugin/plugin.json` `version` and the marketplace entry together.
+- Domain rules (scoring, estimation multipliers, negotiation tactics) live in `rules/` — read
+  the relevant rule file before producing that artifact.
 
-| Command | Purpose |
-|---------|---------|
-| `/bid:new <name>` | Create new bid folder (bid-YYYY-MM-DD-name) |
-| `/bid:set [name]` | Set active bid for subsequent commands |
-| `/bid:list` | List all bids with status |
-| `/bid:status` | Show detailed status of active bid |
+## Don't
 
-### Bid Structure
-
-```
-bids/
-└── bid-2025-01-22-portal-platform/
-    ├── README.md              # Bid overview and status
-    ├── source/                # RFP, attachments, source docs
-    ├── analysis/
-    │   └── requirements.md    # Requirements analysis
-    ├── architecture/
-    │   └── design.md          # Architecture design
-    ├── estimates/
-    │   └── effort.md          # Effort estimation
-    └── proposal/
-        └── proposal.md        # Final proposal
-```
-
-### Active Bid Tracking
-
-The active bid is stored in `.active-bid` file. All `/project:*` commands will output to the active bid folder.
-
-## Subagent
-
-Invoke the bidding-owner subagent directly:
-
-```bash
-@bidding-owner analyze this RFP and create a proposal
-```
-
-## Project Commands
-
-| Command | Purpose |
-|---------|---------|
-| `/project:analyze-rfp` | Parse and categorize requirements |
-| `/project:design-architecture` | Create system architecture with diagrams |
-| `/project:tech-stack` | Recommend technology stack |
-| `/project:estimate` | Calculate effort and timeline |
-| `/project:generate-proposal` | Compile complete proposal |
-
-## Workflow
-
-```
-New Bid → Requirements → Architecture → Tech Stack → Estimation → Proposal
-   ↓           ↓             ↓              ↓            ↓            ↓
-/bid:new  /analyze-rfp  /design-      /tech-stack  /estimate   /generate-
-                        architecture                            proposal
-```
-
-## Directory Structure
-
-```
-.claude/
-├── agents/
-│   └── bidding-owner.md       # Subagent definition
-├── commands/
-│   ├── bid/
-│   │   ├── new.md             # Create new bid
-│   │   ├── set.md             # Set active bid
-│   │   ├── list.md            # List all bids
-│   │   └── status.md          # Show bid status
-│   └── project/
-│       ├── analyze-rfp.md
-│       ├── design-architecture.md
-│       ├── estimate.md
-│       ├── generate-proposal.md
-│       └── tech-stack.md
-├── rules/
-│   ├── architecture-rules.md
-│   ├── estimation-rules.md
-│   └── proposal-rules.md
-└── skills/
-    ├── architecture-design.md
-    ├── diagram-generation.md
-    ├── effort-estimation.md
-    └── rfp-analysis.md
-
-bids/                          # All bids stored here
-├── bid-YYYY-MM-DD-name/
-└── ...
-
-.active-bid                    # Current active bid path
-```
-
-## Rules
-
-- **Architecture**: Read `rules/architecture-rules.md` before designing
-- **Estimation**: Follow `rules/estimation-rules.md` for accurate estimates
-- **Proposal**: Apply `rules/proposal-rules.md` for professional output
-
-## Skills
-
-- **Architecture Design**: Patterns, cloud architectures, C4 diagrams
-- **Diagram Generation**: Mermaid syntax and templates
-- **Effort Estimation**: PERT, story points, reference tables
-- **RFP Analysis**: Framework for requirement extraction
-
-## Output Styles
-
-- **Formal**: Enterprise clients, detailed documentation
-- **Concise**: Startups, quick turnarounds
-
-## Best Practices
-
-Do:
-- Always start with `/bid:new` to organize outputs
-- Add source documents to `source/` folder
-- Run `/project:analyze-rfp` first
-- Use Mermaid for all diagrams
-- Provide estimation ranges with buffer
-- Document assumptions clearly
-
-Don't:
-- Skip requirements analysis
-- Give single-point estimates
-- Over-engineer for simple projects
-- Use generic template content
-
-## Example Usage
-
-```bash
-# Create new bid for a portal project
-> /bid:new acme-portal
-
-# Add RFP to source folder, then analyze
-> /project:analyze-rfp @bids/bid-2025-01-22-acme-portal/source/rfp.pdf
-
-# Design architecture
-> /project:design-architecture
-
-# Continue workflow
-> /project:tech-stack
-> /project:estimate 25
-> /project:generate-proposal concise
-
-# Check progress
-> /bid:status
-
-# Switch to another bid
-> /bid:list
-> /bid:set other-project
-```
+- Don't commit `bids/`, `.active-bid`, or any client deliverable — they are gitignored runtime data.
+- Don't add parallel status vocabularies or duplicate the lifecycle outside `contract.yaml`.
+- Don't let a command produce a downstream artifact by guessing an unmet upstream decision —
+  stop and route back to the owning command.
