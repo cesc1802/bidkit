@@ -1,6 +1,9 @@
 # Active bid state (local only)
 .active-bid
 
+# Bid working data (private, never commit)
+bids/
+
 # IDE
 .idea/
 .vscode/
