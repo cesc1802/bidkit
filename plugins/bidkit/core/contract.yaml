@@ -1,0 +1,123 @@
+# Bidding Kit — Engine Contract
+#
+# Canonical data for the RFP bidding lifecycle. The lifecycle is DATA here, not
+# scattered prose. Commands, /bidkit:do, /bidkit:next, and /bidkit:status all read
+# this file so there is one source of truth for steps, prerequisites, and outputs.
+#
+# Paths are RELATIVE TO THE ACTIVE BID ROOT (bids/<bid>/), resolved via the
+# `.active-bid` pointer file in the repo root.
+
+version: 1
+
+defaults:
+  language: en              # deliverable language unless the user requests otherwise
+  project_pointer: .active-bid       # repo-root file holding the active project path
+  create_command: /bidkit:new           # command that creates a new project
+  select_command: /bidkit:set           # command that selects the active project
+
+# Artifact keys → path relative to the active bid root.
+paths:
+  qualification: analysis/qualification.md
+  glossary: analysis/glossary.md
+  requirements: analysis/requirements.md
+  qa_log: analysis/qa-log.md
+  user_stories: analysis/user-stories.md
+  architecture: architecture/design.md
+  tech_stack: architecture/tech-stack.md
+  effort: estimates/effort.md
+  risks: estimates/risks.md
+  proposal: proposal/proposal.md
+  presentation_root: presentation/
+  negotiation_root: negotiation/
+
+# Final deliverables the kit treats as user-facing (used by status/next for
+# emphasis). Intentionally minimal — no full tier system in Milestone A.
+user_facing:
+  - proposal
+  - presentation_root
+
+# Per-command metadata. `requires`/`outputs` reference keys in `paths`.
+#   requires: artifact keys that MUST exist before the command may run
+#   outputs:  artifact keys the command produces
+#   mutable:  true if a rerun overwrites existing outputs (overwrite gate applies)
+#   optional: true if the command may be skipped without blocking downstream steps
+commands:
+  qualify:
+    requires: []
+    outputs: [qualification]
+    mutable: true
+    optional: true
+  analyze-rfp:
+    requires: []
+    outputs: [requirements, glossary]
+    mutable: true
+    optional: false
+  qa-session:
+    requires: [requirements]
+    outputs: [qa_log]
+    mutable: true
+    optional: true
+  generate-user-stories:
+    requires: [requirements]
+    outputs: [user_stories]
+    mutable: true
+    optional: true
+  design-architecture:
+    requires: [requirements]
+    outputs: [architecture]
+    mutable: true
+    optional: false
+  tech-stack:
+    requires: [architecture]
+    outputs: [tech_stack]
+    mutable: true
+    optional: false
+  estimate:
+    requires: [architecture]
+    outputs: [effort, risks]
+    mutable: true
+    optional: false
+  generate-proposal:
+    requires: [requirements, architecture, tech_stack, effort]
+    outputs: [proposal]
+    mutable: true
+    optional: false
+  prepare-presentation:
+    requires: [proposal]
+    outputs: [presentation_root]
+    mutable: true
+    optional: true
+  negotiate:
+    requires: [proposal]
+    outputs: [negotiation_root]
+    mutable: true
+    optional: true
+
+# Canonical lifecycle order used by /bidkit:next and /bidkit:status.
+next_step_order:
+  - qualify
+  - analyze-rfp
+  - qa-session
+  - generate-user-stories
+  - design-architecture
+  - tech-stack
+  - estimate
+  - generate-proposal
+  - prepare-presentation
+  - negotiate
+
+# Single lifecycle-status vocabulary. No parallel labels (todo/doing/done).
+lifecycle_status:
+  - recommended
+  - in-progress
+  - completed
+  - skipped
+  - not-needed
+
+# Change-type → re-entry command. When an upstream artifact changes, re-run from
+# the named command so downstream stays consistent. Kept minimal in Milestone A.
+routing:
+  requirements_change: analyze-rfp
+  architecture_change: design-architecture
+  estimate_change: estimate
+  scope_change: qualify

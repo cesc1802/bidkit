@@ -1,0 +1,20 @@
+{
+  "name": "bidkit",
+  "displayName": "Bidding Kit",
+  "description": "Contract-driven workflow for IT/software technical proposals: qualify, analyze RFP/RFI, design architecture, estimate, and generate proposals through a prerequisite-enforced bidding lifecycle.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Cesc",
+    "email": "anhtung19x9@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "proposal",
+    "rfp",
+    "rfi",
+    "bidding",
+    "estimation",
+    "architecture",
+    "presales"
+  ]
+}

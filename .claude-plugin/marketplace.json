@@ -1,0 +1,16 @@
+{
+  "name": "bidkit-marketplace",
+  "description": "Marketplace hosting the Bidding Kit (bidkit) plugin for IT/software technical-proposal workflows.",
+  "owner": {
+    "name": "Cesc",
+    "email": "thuocnv1802@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "bidkit",
+      "source": "./plugins/bidkit",
+      "description": "Contract-driven workflow for IT/software technical proposals (RFP/RFI lifecycle: qualify → analyze → architect → estimate → propose).",
+      "version": "1.0.0"
+    }
+  ]
+}
